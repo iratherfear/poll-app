@@ -1,0 +1,89 @@
+<div class="container mt-5">
+
+  <!-- CREATE POLL CARD -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-body">
+
+      <h3 class="text-center mb-4">Create a Poll</h3>
+
+      <!-- Poll Question -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Poll Question</label>
+        <input
+          [(ngModel)]="newPoll.question"
+          placeholder="Ask your question..."
+          class="form-control form-control-lg"
+          required
+        />
+      </div>
+
+      <!-- Poll Options -->
+      <label class="form-label fw-semibold mb-2">Options</label>
+
+      @for (voteOption of newPoll.voteOptions; track voteOption.id) {
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <input
+            [(ngModel)]="voteOption.optionName"
+            placeholder="Enter option"
+            class="form-control"
+            required
+          />
+
+          @if (newPoll.voteOptions.length > 2) {
+            <button
+              class="btn btn-outline-danger btn-sm"
+              (click)="removeVoteOptionById(voteOption.id)"
+            >
+              ✕
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Action Buttons -->
+      <div class="d-flex justify-content-between mt-4">
+        <button
+          class="btn btn-outline-secondary"
+          (click)="addOption()"
+        >
+          + Add Option
+        </button>
+
+        <button
+          class="btn btn-primary px-4"
+          (click)="createPoll()"
+        >
+          Create Poll
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AVAILABLE POLLS -->
+  <h3 class="text-center mb-4">Available Polls</h3>
+
+  @for (poll of polls; track poll.id) {
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">{{ poll.question }}</h5>
+
+        <div class="d-flex flex-wrap gap-2">
+          @for (voteOption of poll.voteOptions; track voteOption.id) {
+            <button
+              (click)="vote(poll.id, voteOption.id)"
+              class="btn btn-outline-primary"
+            >
+              {{ voteOption.optionName }}
+              <span class="badge bg-primary ms-2">
+                {{ voteOption.voteNumber }}
+              </span>
+            </button>
+          }
+        </div>
+
+      </div>
+    </div>
+  }
+</div>
